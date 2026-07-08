@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未来医生 2026 H2 PR 工作规划 · PDF View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --ink:#06172f;
+    --muted:#627184;
+    --soft:#8aa1ae;
+    --paper:#f4fbff;
+    --page:#ffffff;
+    --line:#d9e9ef;
+    --line-strong:#a9dce5;
+    --teal:#00c8ad;
+    --teal-2:#45e6c6;
+    --blue:#0b63f6;
+    --blue-2:#18a0fb;
+    --mint:#e8fff8;
+    --shadow:0 24px 70px rgba(18,69,104,.11);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      linear-gradient(115deg, rgba(0,200,173,.18), transparent 36%),
+      linear-gradient(245deg, rgba(0,200,173,.11), transparent 35%),
+      linear-gradient(25deg, rgba(11,99,246,.08), transparent 42%),
+      linear-gradient(180deg,#eef8fb 0%,#f8fcff 42%,#edf7f8 100%);
+    color:var(--ink);
+    font-family:"Inter","Noto Sans SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-weight:400;
+  }
+  .viewer{
+    width:min(1180px, calc(100vw - 40px));
+    margin:0 auto;
+    padding:28px 0 64px;
+  }
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:0 0 18px;
+    padding:12px 16px;
+    color:#567;
+    background:rgba(247,251,255,.78);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(215,232,239,.76);
+    border-radius:8px;
+    box-shadow:0 12px 34px rgba(30,100,140,.07);
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .page{
+    position:relative;
+    width:100%;
+    min-height:clamp(780px,88vh,980px);
+    margin:0 auto 30px;
+    overflow:hidden;
+    background:
+      linear-gradient(120deg, rgba(255,255,255,.98), rgba(246,253,255,.97)),
+      var(--page);
+    border:1px solid rgba(199,223,231,.85);
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    isolation:isolate;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1), opacity .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .js .page{opacity:0;transform:translateY(34px) scale(.992)}
+  .js .page.is-visible{opacity:1;transform:none}
+  .page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:
+      linear-gradient(90deg, rgba(0,200,173,.14) 0 1px, transparent 1px 100%),
+      linear-gradient(180deg, rgba(11,99,246,.07) 0 1px, transparent 1px 100%);
+    background-size:72px 72px;
+    mask-image:linear-gradient(135deg, transparent 0%, #000 18%, #000 80%, transparent 100%);
+    opacity:.46;
+  }
+  .page.dark{
+    background:
+      linear-gradient(126deg, rgba(53,223,194,.34), transparent 38%),
+      linear-gradient(145deg,#041d45 0%,#075fd3 58%,#00bfb3 100%);
+    color:#fff;
+  }
+  #p1{min-height:clamp(820px,92vh,1040px)}
+  #p4,#p5,#p7,#p8,#p9,#p10,#p11{min-height:clamp(900px,96vh,1120px)}
+  .page-inner{
+    position:relative;
+    min-height:inherit;
+    padding:56px 64px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    font-size:clamp(11px,.82vw,13px);
+    line-height:1.3;
+    font-weight:600;
+    letter-spacing:.12em;
+    color:#7190a0;
+    text-transform:uppercase;
+    margin-bottom:2px;
+  }
+  .dark .meta{color:rgba(255,255,255,.72)}
+  .title{
+    margin:0;
+    font-size:clamp(34px,3.65vw,58px);
+    line-height:1.12;
+    letter-spacing:0;
+    font-weight:560;
+  }
+  .title.light{font-weight:360}
+  .title.xl{font-size:clamp(58px,7.8vw,118px);line-height:.96;font-weight:300}
+  .subtitle{
+    margin:.7em 0 0;
+    font-size:clamp(16px,1.45vw,25px);
+    line-height:1.45;
+    color:var(--muted);
+    font-weight:410;
+  }
+  .dark .subtitle{color:rgba(255,255,255,.84)}
+  .brand-line{
+    width:86px;
+    height:3px;
+    background:linear-gradient(90deg,var(--teal),var(--blue-2));
+    margin-top:20px;
+  }
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:0}
+  .grid-45-55{display:grid;grid-template-columns:43% 57%;gap:38px;align-items:center;min-height:0}
+  .grid-35-65{display:grid;grid-template-columns:35% 65%;gap:40px;align-items:center;min-height:0}
+  .grow{flex:1;min-height:0}
+  .glass{
+    background:rgba(255,255,255,.86);
+    border:1px solid rgba(199,223,231,.92);
+    box-shadow:0 18px 42px rgba(35,95,120,.08);
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    box-shadow:0 12px 30px rgba(20,80,100,.065);
+    border-radius:8px;
+    padding:22px;
+  }
+  .card h3{
+    margin:0 0 .6em;
+    font-size:clamp(17px,1.42vw,23px);
+    line-height:1.2;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .card p,.card li{
+    margin:.35em 0;
+    font-size:clamp(14px,1.02vw,17px);
+    line-height:1.6;
+    color:#233c55;
+  }
+  .accent-card{
+    color:#fff;
+    border:0;
+    background:linear-gradient(135deg,var(--teal),var(--blue-2));
+  }
+  .accent-card h3,.accent-card p,.accent-card li{color:#fff}
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:.5em;
+    padding:.5em .85em;
+    border-radius:999px;
+    color:#096b77;
+    background:rgba(0,191,179,.12);
+    font-size:clamp(10px,.8vw,13px);
+    font-weight:650;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+  }
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap}
+  .dot{width:.72em;height:.72em;border-radius:50%;background:var(--teal);display:inline-block}
+  .footer-flow{
+    margin-top:auto;
+    border:1.5px dashed rgba(0,191,179,.55);
+    border-radius:999px;
+    padding:1.1% 3%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:1.4%;
+    font-size:clamp(12px,1.28vw,21px);
+    font-weight:600;
+    white-space:nowrap;
+    color:#0a5871;
+    background:rgba(255,255,255,.68);
+  }
+  .arrow{color:var(--teal);font-weight:700}
+
+  /* Page 01 */
+  .cover{
+    display:grid;
+    grid-template-columns:1.08fr .72fr;
+    gap:70px;
+    align-items:center;
+    min-height:620px;
+  }
+  .cover::before{
+    content:"";
+    position:absolute;
+    inset:8% 45% 12% 5%;
+    background:linear-gradient(115deg, rgba(255,255,255,.22), transparent 45%);
+    border:1px solid rgba(255,255,255,.18);
+    transform:skewX(-12deg);
+    animation:coverSweep 8s ease-in-out infinite alternate;
+  }
+  .cover .title{font-size:clamp(58px,7.3vw,112px);font-weight:360;letter-spacing:0}
+  .cover-title-line{display:block;white-space:nowrap}
+  .cover-panel{
+    align-self:stretch;
+    display:grid;
+    align-content:center;
+    gap:34px;
+    border-left:1px solid rgba(255,255,255,.24);
+    padding-left:58px;
+  }
+  .cover-stat{
+    border-top:1px solid rgba(255,255,255,.35);
+    padding-top:22px;
+  }
+  .cover-stat b{display:block;font-size:clamp(32px,4.4vw,66px);font-weight:340;line-height:1}
+  .cover-stat span{font-size:clamp(12px,1vw,16px);opacity:.78;letter-spacing:.08em;text-transform:uppercase}
+  @keyframes coverSweep{from{transform:translateX(-3%) skewX(-12deg);opacity:.35}to{transform:translateX(8%) skewX(-12deg);opacity:.75}}
+
+  /* Page 02 */
+  .strategy-layout{display:grid;grid-template-columns:43% 57%;gap:38px;align-items:center}
+  .triad{
+    position:relative;
+    width:100%;
+    aspect-ratio:1.08/1;
+    min-height:430px;
+  }
+  .triad-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    filter:drop-shadow(0 22px 34px rgba(0,143,164,.16));
+    animation:floatY 5.8s ease-in-out infinite alternate;
+  }
+  .tri-chip{
+    position:absolute;
+    z-index:3;
+    min-width:116px;
+    padding:13px 18px;
+    border-radius:999px;
+    text-align:center;
+    color:#063c49;
+    background:rgba(255,255,255,.88);
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 14px 30px rgba(17,104,128,.14);
+    font-size:clamp(25px,2.8vw,42px);
+    font-weight:560;
+  }
+  .tri-chip.content{left:50%;top:21%;transform:translateX(-50%)}
+  .tri-chip.boom{left:9%;bottom:15%}
+  .tri-chip.spread{right:8%;bottom:15%}
+  .mic{
+    position:absolute;
+    z-index:5;
+    left:50%;
+    top:57%;
+    transform:translate(-50%,-50%);
+    width:24%;
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#fff;
+    color:#008c81;
+    box-shadow:0 12px 30px rgba(0,120,120,.18);
+    animation:pulseRing 2.4s ease-in-out infinite;
+  }
+  .mic svg{width:48%;height:48%;stroke-width:1.8}
+  .callouts{display:grid;gap:18px}
+  .callout{
+    position:relative;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:16px;
+    align-items:start;
+    padding:22px 24px;
+    border-radius:8px;
+    background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(225,251,252,.9));
+    border:1px solid rgba(0,191,179,.22);
+    box-shadow:0 12px 30px rgba(41,113,141,.075);
+  }
+  .callout .mark{color:var(--blue);font-size:clamp(18px,1.9vw,30px);line-height:1;font-weight:500}
+  .callout h3{margin:0;font-size:clamp(17px,1.38vw,22px);line-height:1.55;font-weight:450}
+  @keyframes floatY{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+  @keyframes pulseRing{0%,100%{box-shadow:0 12px 30px rgba(0,120,120,.18),0 0 0 0 rgba(0,191,179,.26)}50%{box-shadow:0 12px 30px rgba(0,120,120,.18),0 0 0 16px rgba(0,191,179,0)}}
+
+  /* Page 03 */
+  .podcast-title{
+    display:inline-grid;
+    gap:8px;
+    margin-top:18px;
+  }
+  .podcast-title .zh{font-size:clamp(62px,7.8vw,116px);line-height:.95;font-weight:300;letter-spacing:0}
+  .podcast-title .en{font-size:clamp(13px,1vw,16px);letter-spacing:.16em;text-transform:uppercase;color:#087b88;font-weight:650}
+  .mac-scene{position:relative;min-height:590px;align-self:stretch;overflow:visible}
+  .mac{
+    position:absolute;
+    inset:5% 0 18%;
+    background:#101418;
+    border:12px solid #161b20;
+    border-radius:18px 18px 8px 8px;
+    box-shadow:0 30px 70px rgba(4,30,55,.23);
+    overflow:hidden;
+    z-index:2;
+  }
+  .mac img{width:100%;height:100%;object-fit:cover}
+  .mac-bar{
+    position:absolute;
+    left:14px;right:14px;bottom:14px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:18px;
+    align-items:center;
+    padding:16px 20px;
+    background:rgba(5,12,18,.78);
+    color:#fff;
+    backdrop-filter:blur(14px);
+    border-radius:10px;
+    z-index:4;
+  }
+  .play{width:42px;height:42px;border-radius:50%;background:#fff;color:#07121d;display:grid;place-items:center}
+  .play svg{width:21px;height:21px;fill:#07121d}
+  .wave{height:32px;display:flex;align-items:center;gap:5px}
+  .wave span{width:6px;height:var(--h);background:var(--teal);border-radius:4px;animation:wave 1.2s ease-in-out infinite alternate;animation-delay:var(--d)}
+  .mac-base{position:absolute;left:9%;right:9%;bottom:3%;height:10%;background:linear-gradient(180deg,#e9edf2,#aeb9c3);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);z-index:1}
+  @keyframes wave{from{transform:scaleY(.45);opacity:.6}to{transform:scaleY(1);opacity:1}}
+
+  /* Page 04 */
+  .spotlight{position:absolute;left:15%;bottom:22%;width:34px;height:34px;border-radius:50%;background:#25c878;box-shadow:0 0 52px rgba(37,200,120,.75)}
+  .rays{position:absolute;left:-4%;right:55%;bottom:23%;height:1px;background:linear-gradient(90deg,transparent,#8fa3b4,transparent);transform:rotate(-8deg)}
+  .rays.r2{transform:rotate(6deg);bottom:30%}
+  .rays.r3{transform:rotate(-19deg);bottom:15%}
+  .program-grid{display:grid;grid-template-columns:37% 63%;gap:38px;align-items:center}
+  .program-cards{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:1fr 1fr auto;gap:18px}
+  .program-cards .card{min-height:0}
+  .program-cards .guest-card{grid-column:2;grid-row:1/3;display:grid;grid-template-rows:auto 1fr;gap:14px}
+  .program-cards .position-card,.program-cards .core-card{display:flex;flex-direction:column;justify-content:center}
+  .program-cards .position-card p{font-size:clamp(16px,1.18vw,20px);line-height:1.72}
+  .program-cards .core-card p{font-size:clamp(18px,1.25vw,22px);line-height:1.6}
+  .audience-orbit{display:grid;place-items:center;position:relative;height:100%;min-height:360px;background:linear-gradient(180deg,#f2fffb,#e9fbff);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .audience-orbit::before{content:"";position:absolute;inset:13%;border:1px dashed rgba(0,191,179,.48);border-radius:50%;animation:spinSlow 18s linear infinite}
+  .audience-orbit .center{width:94px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#0045b9);color:#fff;font-size:clamp(18px,1.5vw,24px);font-weight:550;text-align:center}
+  .person{position:absolute;width:92px;min-height:44px;border-radius:999px;border:1px solid #9bd6df;display:grid;place-items:center;background:#fff;font-size:clamp(12px,.92vw,15px);font-weight:550;text-align:center;padding:6px 10px;box-shadow:0 10px 24px rgba(18,89,119,.08)}
+  .p1{top:8%;left:50%;transform:translateX(-50%)}.p2{top:38%;right:4%}.p3{bottom:8%;right:18%}.p4{bottom:8%;left:18%}.p5{top:38%;left:4%}
+  .connector{grid-column:1/3;border:1.5px solid rgba(0,200,173,.42);border-radius:999px;padding:14px 22px;display:flex;justify-content:space-around;align-items:center;font-size:clamp(13px,1.08vw,18px);font-weight:600;background:#fff}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+
+  /* Page 05 */
+  .timeline-page{display:grid;grid-template-columns:130px 1fr;gap:28px}
+  .side-steps{display:flex;flex-direction:column;justify-content:center;gap:70px;border-right:1px solid var(--line);padding-right:18px}
+  .side-step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:clamp(15px,1.1vw,19px);font-weight:600}
+  .side-step b{display:block;color:#06475b;font-size:clamp(23px,2.2vw,34px);font-weight:360}
+  .side-step .bullet{width:14px;height:14px;border-radius:50%;background:var(--teal)}
+  .ops-main{display:grid;grid-template-rows:auto auto auto auto;gap:18px;min-height:0}
+  .goal-card{display:grid;grid-template-columns:1fr 150px;gap:26px;align-items:center;padding:24px;border-radius:8px;background:linear-gradient(90deg,#fff,#edfafe);box-shadow:0 12px 34px rgba(25,91,130,.075);border:1px solid var(--line)}
+  .goal-badge,.section-badge{display:inline-block;background:linear-gradient(90deg,#0067a8,var(--teal));color:#fff;padding:.35em 1.2em;border-radius:6px 999px 999px 6px;font-size:clamp(15px,1.1vw,19px);font-weight:650;margin-bottom:.7em}
+  .strategy-row{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:16px;align-items:stretch}
+  .dark-tile{display:grid;place-items:center;border-radius:8px;background:#26333e;color:#fff;font-size:clamp(20px,1.8vw,30px);font-weight:500;text-align:center}
+  .lower-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .bullet-list{padding-left:1.1em;margin:.3em 0 0}
+  .bottom-chain{justify-self:center;width:86%;font-size:clamp(13px,.95vw,16px);padding:10px 22px}
+
+  /* Page 06 */
+  .phone-layout{display:grid;grid-template-columns:37% 63%;gap:44px;align-items:center}
+  .phone{
+    width:min(300px,78%);
+    aspect-ratio:9/19.5;
+    margin:0 auto;
+    padding:8px;
+    border-radius:34px;
+    background:#071019;
+    box-shadow:0 32px 70px rgba(5,60,83,.25);
+    position:relative;
+  }
+  .phone::before{content:"";position:absolute;top:2.6%;left:50%;width:34%;height:1.2%;border-radius:999px;background:#151f29;transform:translateX(-50%);z-index:2}
+  .screen{
+    position:relative;
+    height:100%;
+    border-radius:28px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#eafffa,#d7fbf2);
+  }
+  .screen img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+  }
+  .phone-hud{
+    position:absolute;
+    left:7%;
+    right:7%;
+    bottom:5%;
+    display:grid;
+    gap:8px;
+  }
+  .hud-pill{padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.86);font-size:clamp(10px,.8vw,13px);font-weight:650;color:#09445a;box-shadow:0 8px 20px rgba(4,70,90,.12)}
+  .aligned-copy{display:grid;gap:28px;align-content:center}
+  .aligned-copy .title{font-size:clamp(38px,4.45vw,72px);font-weight:500}
+  .text-row{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:20px}
+  .text-row b{color:var(--blue);font-size:clamp(13px,1vw,17px);letter-spacing:.04em;font-weight:600}
+  .text-row h3{margin:0 0 .35em;font-size:clamp(18px,1.55vw,26px);font-weight:560}
+  .text-row p{margin:0;color:#52677b;font-size:clamp(13px,1.1vw,18px);line-height:1.5}
+
+  /* Page 07 / 08 */
+  .profile-combo{display:grid;grid-template-rows:auto 1fr;gap:26px;align-self:stretch}
+  .avatar{position:relative;min-height:500px;align-self:stretch}
+  .avatar img{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 22px 36px rgba(0,120,135,.17))}
+  .avatar.small img{height:100%;left:50%;bottom:-4px}
+  .avatar.cutout-like img{clip-path:polygon(36% 0,65% 0,77% 16%,84% 38%,97% 100%,6% 100%,15% 38%,24% 16%)}
+  .value-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center;margin-top:22px}
+  .value-box{border:1.5px solid rgba(11,99,246,.28);border-radius:8px;padding:13px 12px;text-align:center;font-weight:600;font-size:clamp(13px,1vw,17px);background:#fff}
+  .future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .future-grid .card{background:rgba(255,255,255,.9);border-color:rgba(0,200,173,.26)}
+  .future-grid .card h3{font-size:clamp(20px,1.55vw,26px);font-weight:720;color:#06172f}
+  .future-grid .card p{font-size:clamp(15px,1.08vw,18px);line-height:1.68}
+  .tech-card{
+    position:relative;
+    min-height:0;
+    padding:26px;
+    border-radius:8px;
+    background:rgba(255,255,255,.86);
+    color:var(--ink);
+    border:1.5px solid rgba(0,200,173,.38);
+    overflow:hidden;
+  }
+  .tech-card::before{content:"";position:absolute;left:26px;right:26px;top:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--blue-2))}
+  .tech-card::after{content:"";position:absolute;right:-10%;bottom:-18%;width:45%;aspect-ratio:1;border:2px solid rgba(0,200,173,.17);transform:rotate(45deg)}
+  .tech-card h3{position:relative;margin:0 0 .6em;font-size:clamp(19px,1.62vw,27px);line-height:1.16;color:var(--ink);font-weight:680}
+  .tech-card ul{position:relative;margin:0;padding-left:1.1em;font-size:clamp(14px,1.04vw,17px);line-height:1.6}
+  .pr-app-grid{display:grid;grid-template-columns:1fr 35%;gap:42px;align-items:center}
+  .pr-app-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  /* Page 09 */
+  .industry-map{display:grid;grid-template-columns:1fr 1.04fr;gap:42px;align-items:center}
+  .event-web{position:relative;min-height:540px}
+  .event-web .core{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:170px;aspect-ratio:1;border-radius:50%;
+    display:grid;place-items:center;text-align:center;
+    color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal));
+    box-shadow:0 18px 48px rgba(0,116,170,.22);
+    font-size:clamp(18px,1.48vw,25px);font-weight:560;
+  }
+  .ring{position:absolute;left:50%;top:50%;width:380px;height:380px;transform:translate(-50%,-50%);border:2px dashed rgba(0,200,173,.52);border-radius:50%;animation:spinSlow 28s linear infinite}
+  .event-node{
+    position:absolute;
+    width:170px;
+    min-height:112px;
+    padding:18px;
+    border-radius:8px;
+    background:#fff;
+    border:1px solid var(--line);
+    box-shadow:0 16px 36px rgba(28,95,120,.08);
+  }
+  .event-node h3{margin:0;font-size:clamp(17px,1.24vw,21px);font-weight:620}
+  .event-node p{margin:.4em 0 0;color:var(--muted);font-size:clamp(12px,.92vw,15px);line-height:1.42}
+  .n-csco{left:12%;top:9%}.n-wcc{right:10%;top:13%}.n-cchio{left:13%;bottom:9%}.n-tech{right:12%;bottom:10%}
+  .burst-list{display:grid;gap:16px}
+  .burst-item{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px;border-left:4px solid var(--teal);background:rgba(255,255,255,.86);box-shadow:0 10px 28px rgba(25,91,130,.065);border-radius:0 8px 8px 0}
+  .burst-item b{font-size:clamp(24px,2.4vw,38px);color:var(--blue);line-height:1;font-weight:340}
+  .burst-item h3{margin:0 0 .25em;font-size:clamp(17px,1.35vw,23px);font-weight:580}
+  .burst-item p{margin:0;color:var(--muted);font-size:clamp(12px,1vw,17px);line-height:1.45}
+
+  /* Page 10 */
+  .rhythm{display:grid;grid-template-columns:29% 42% 29%;gap:20px;align-items:center}
+  .rhythm-card{padding:22px;border-radius:8px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(20,80,100,.07)}
+  .rhythm-card h3{margin:0 0 .8em;color:var(--blue);font-size:clamp(17px,1.42vw,24px);font-weight:600}
+  .rhythm-card li{font-size:clamp(12px,1vw,17px);line-height:1.55;margin:.25em 0}
+  .cycle{
+    position:relative;
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+  }
+  .cycle-ring{position:absolute;inset:12%;border-radius:50%;border:20px solid rgba(0,191,179,.72);border-left-color:var(--blue);border-bottom-color:#7b8793;animation:spinSlow 22s linear infinite}
+  .cycle .center{position:relative;width:34%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 10px 28px rgba(31,99,136,.13);font-weight:600}
+  .cycle .center b{display:block;font-size:clamp(40px,4.8vw,76px);font-weight:330;color:var(--blue);line-height:.9}
+  .bubble{position:absolute;width:27%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;font-weight:620;font-size:clamp(12px,1.02vw,17px);box-shadow:0 14px 32px rgba(25,91,130,.15)}
+  .bubble span{display:grid;gap:7px;place-items:center}
+  .bubble i{width:24px;height:24px;stroke-width:1.8}
+  .b1{top:2%;left:50%;transform:translateX(-50%);background:var(--blue)}.b2{right:1%;top:50%;transform:translateY(-50%);background:var(--teal)}.b3{left:50%;bottom:2%;transform:translateX(-50%);background:var(--blue)}.b4{left:1%;top:50%;transform:translateY(-50%);background:#35424c}
+
+  /* Page 11 */
+  .calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .month{background:#fff;border-top:5px solid var(--teal);box-shadow:0 10px 26px rgba(25,91,130,.07);padding:18px 14px;min-height:0;border-radius:0 0 8px 8px}
+  .month.hot{border-top-color:var(--blue);background:linear-gradient(180deg,#fff,#eff7ff)}
+  .month .m{font-size:clamp(30px,3.4vw,54px);font-weight:330;color:var(--blue);line-height:1}
+  .month .label{font-size:clamp(10px,.78vw,13px);font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:#6f8593;margin:.3em 0 1.1em}
+  .event{border-top:1px solid var(--line);padding-top:.7em;margin-top:.7em}
+  .event strong{display:block;font-size:clamp(12px,.93vw,15px);line-height:1.28;font-weight:600}
+  .event span{display:block;font-size:clamp(11px,.78vw,13px);line-height:1.38;color:#617283;margin-top:.25em}
+
+  @media (max-width:760px){
+    .viewer{width:100%;padding:0;background:#dfeff5}
+    .toolbar{display:none}
+    .page{width:100%;margin:0 0 14px;border-left:0;border-right:0;border-radius:0;box-shadow:none;min-height:auto}
+    .page-inner{padding:34px 22px;min-height:auto}
+    .cover,.strategy-layout,.grid-45-55,.program-grid,.timeline-page,.phone-layout,.grid-35-65,.industry-map,.rhythm,.pr-app-grid{grid-template-columns:1fr}
+    .cover{min-height:720px}
+    .cover-panel{border-left:0;border-top:1px solid rgba(255,255,255,.24);padding-left:0;padding-top:28px}
+    .side-steps{flex-direction:row;justify-content:flex-start;gap:18px;border-right:0;border-bottom:1px solid var(--line);padding:0 0 18px;overflow:auto}
+    .strategy-row,.lower-row,.future-grid,.pr-app-cards,.calendar{grid-template-columns:1fr}
+    .goal-card{grid-template-columns:1fr}
+    .triad{min-height:360px}
+    .mac-scene,.event-web{min-height:420px}
+    .avatar{min-height:460px}
+    .footer-flow{white-space:normal;flex-wrap:wrap;border-radius:8px}
+  }
+</style>
+</head>
+<body>
+<main class="viewer">
+  <div class="toolbar"><span>Future Doctor 2026 H2 PR Roadmap</span><span>PDF Scroll View · 11 Pages</span></div>
+
+  <section class="page dark" id="p1">
+    <div class="page-inner">
+      <div class="meta"><span>Future Doctor · PR Roadmap</span><span>01 / 11</span></div>
+      <div class="cover grow">
+        <div>
+          <h1 class="title"><span class="cover-title-line">未来医生</span><span class="cover-title-line">2026 H2</span><span class="cover-title-line">PR 工作规划</span></h1>
+          <p class="subtitle">Future Doctor 2026 H2 Public Relations Roadmap</p>
+          <div class="brand-line" style="background:#fff"></div>
+        </div>
+        <div class="cover-panel">
+          <div class="cover-stat"><b>内容</b><span>Founder voice and podcast IP</span></div>
+          <div class="cover-stat"><b>传播</b><span>Digital avatar and always-on distribution</span></div>
+          <div class="cover-stat"><b>爆点</b><span>Industry events and research milestones</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p2">
+    <div class="page-inner">
+      <div class="meta"><span>Overall Thinking · Core Communication Line</span><span>02 / 11</span></div>
+      <h2 class="title">整体思考：统一核心传播主线，分级传播覆盖各利益相关方</h2>
+      <div class="strategy-layout grow">
+        <div class="triad">
+          <svg class="triad-svg" viewBox="0 0 520 480" aria-hidden="true">
+            <defs>
+              <linearGradient id="triGrad" x1="80" y1="40" x2="450" y2="430" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#35dfc2"/>
+                <stop offset=".55" stop-color="#00bfb3"/>
+                <stop offset="1" stop-color="#0b63f6"/>
+              </linearGradient>
+            </defs>
+            <path d="M260 26Q276 26 286 43L500 414Q508 428 500 441Q492 454 476 454H44Q28 454 20 441Q12 428 20 414L234 43Q244 26 260 26Z" fill="url(#triGrad)" opacity=".96"/>
+          </svg>
+          <div class="tri-chip content">内容</div>
+          <div class="tri-chip boom">爆点</div>
+          <div class="tri-chip spread">传播</div>
+          <div class="mic"><i data-lucide="mic-2"></i></div>
+        </div>
+        <div class="callouts">
+          <div class="callout"><div class="mark">›</div><h3>内容层面——打造仕锐总个人 IP：沉淀专业观点，打造核心人物权威人设</h3></div>
+          <div class="callout"><div class="mark" style="color:var(--teal)">›</div><h3>传播层面——打造仕锐数字分身：轻量化全域分发，全年不间断常态化公关</h3></div>
+          <div class="callout"><div class="mark">›</div><h3>爆点层面——行业节点系列活动：集中释放观点，抢占医疗 AI 赛道行业话语权</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p3">
+    <div class="page-inner">
+      <div class="meta"><span>01 · Content Source</span><span>03 / 11</span></div>
+      <div class="grid-45-55 grow">
+        <div>
+          <div class="tag">行业播客 IP</div>
+          <h2 class="podcast-title"><span class="zh">医见未来<br>锐见</span><span class="en">Future Medicine · Sharp Insight</span></h2>
+          <p class="subtitle">推出仕锐总行业播客 IP，打造顶层思想价值常态化输出阵地。</p>
+          <div class="pill-row" style="margin-top:26px">
+            <span class="tag"><span class="dot"></span>Podcast</span>
+            <span class="tag"><span class="dot"></span>Founder Voice</span>
+            <span class="tag"><span class="dot"></span>Medical AI</span>
+          </div>
+        </div>
+        <div class="mac-scene">
+          <div class="mac"><img src="images/image3.png" alt="仕锐总行业播客录制画面"></div>
+          <div class="mac-bar">
+            <div class="play"><i data-lucide="play"></i></div>
+            <div>
+              <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.72">Now Playing · 医见未来 · 锐见</div>
+              <div class="wave">
+                <span style="--h:18px;--d:0s"></span><span style="--h:30px;--d:.1s"></span><span style="--h:22px;--d:.2s"></span><span style="--h:34px;--d:.3s"></span><span style="--h:16px;--d:.4s"></span><span style="--h:28px;--d:.5s"></span><span style="--h:20px;--d:.6s"></span>
+              </div>
+            </div>
+            <div style="font-weight:700">32:18</div>
+          </div>
+          <div class="mac-base"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p4">
+    <div class="page-inner">
+      <div class="meta"><span>Podcast IP · Positioning</span><span>04 / 11</span></div>
+      <div class="program-grid grow">
+        <div style="position:relative;height:100%;display:grid;align-content:center">
+          <div class="rays"></div><div class="rays r2"></div><div class="rays r3"></div><div class="spotlight"></div>
+          <h2 class="title">医见未来·锐见</h2>
+          <p class="subtitle">一场超越访谈的跨界思想碰撞</p>
+        </div>
+        <div class="program-cards">
+          <div class="card position-card"><h3>节目定位</h3><p>不是访谈，而是聊天；打造医疗科技跨界对话场，呈现人性思考、伦理碰撞、创新火花。</p></div>
+          <div class="card guest-card">
+            <h3>嘉宾构成</h3>
+            <div class="audience-orbit">
+              <div class="center">未来<br>医生</div>
+              <div class="person p1">临床医生</div><div class="person p2">医保专家</div><div class="person p3">老王的朋友们</div><div class="person p4">投资人</div><div class="person p5">商保负责人</div>
+            </div>
+          </div>
+          <div class="card core-card"><h3>对话内核</h3><p><b style="color:var(--teal)">人性思考</b>　<b style="color:var(--blue)">伦理碰撞</b>　<b style="color:var(--teal)">创新火花</b></p></div>
+          <div class="connector"><span>特别策划</span><span class="arrow">→</span><span>事件驱动</span><span class="arrow">→</span><span>投资人</span><span class="arrow">→</span><span>老王的朋友们</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p5">
+    <div class="page-inner">
+      <div class="meta"><span>Podcast Program · Overall Plan</span><span>05 / 11</span></div>
+      <h2 class="title">《医见未来·锐见》IP 播客栏目整体规划</h2>
+      <p class="subtitle" style="margin-top:6px">以内容资产为核心，构建人物 IP、数字分身与行业活动的协同传播闭环</p>
+      <div class="timeline-page grow">
+        <div class="side-steps">
+          <div class="side-step"><span class="bullet"></span><span><b>01</b>运营目标</span></div>
+          <div class="side-step"><span class="bullet"></span><span><b>02</b>运营策略</span></div>
+          <div class="side-step"><span class="bullet"></span><span><b>03</b>执行规划</span></div>
+        </div>
+        <div class="ops-main">
+          <div class="goal-card">
+            <div>
+              <span class="goal-badge">运营目标</span>
+              <h3 style="margin:.2em 0;font-size:clamp(18px,1.65vw,28px)">沉淀医疗 AI 行业深度观点资产，为数字分身与行业活动提供长效内容源头</h3>
+              <p style="margin:0;color:var(--muted);font-size:clamp(12px,1vw,17px)">建立仕锐总“临床实战 + 产业顶层思考”权威专家 IP，覆盖医生、药企、医保、资本、媒体全方。</p>
+            </div>
+              <div style="font-size:clamp(48px,6vw,90px);text-align:center;color:var(--teal)"><i data-lucide="layers-3"></i></div>
+          </div>
+          <div class="strategy-row">
+            <div class="dark-tile">运营策略</div>
+            <div class="card"><h3>内容侧</h3><p>深耕产业思辨，孵化独家深度对话 IP。</p></div>
+            <div class="card"><h3>形式侧</h3><p>音视频图文并举，全媒体视觉体系升级。</p></div>
+            <div class="card"><h3>传播侧</h3><p>全域分层宣发，搭建多圈层互动体验。</p></div>
+          </div>
+          <div class="lower-row">
+            <div class="card">
+              <span class="section-badge">基础运营</span>
+              <ul class="bullet-list"><li>月度固定 1 期正片播客</li><li>围绕临床 AI、MCE 灰度病例、医保商保、产业投资、医疗伦理五大主线</li><li>联动临床专家、医保、商保、投资人、跨界领袖</li></ul>
+            </div>
+            <div class="card">
+              <span class="section-badge">升级运营</span>
+              <ul class="bullet-list"><li>完整视频、金句短视频、文字实录、观点海报多形态衍生</li><li>话题征集、线上互动、线下专场联动</li><li>统一归档观点素材库，支撑三大 PR 板块同源复用</li></ul>
+            </div>
+          </div>
+          <div class="footer-flow bottom-chain"><span>一次录制</span><span class="arrow">→</span><span>多渠道分发</span><span class="arrow">→</span><span>素材库沉淀</span><span class="arrow">→</span><span>数字分身复用</span><span class="arrow">→</span><span>行业节点引爆</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p6">
+    <div class="page-inner">
+      <div class="meta"><span>02 · Distribution Channel</span><span>06 / 11</span></div>
+      <div class="phone-layout grow">
+        <div class="phone" aria-label="手机端数字分身效果图">
+          <div class="screen">
+            <img src="images/avatar-clean.png" alt="仕锐总数字分身形象">
+            <div class="phone-hud"><div class="hud-pill">未来医讯 · 本周重点</div><div class="hud-pill">AI 医疗行业观察</div></div>
+          </div>
+        </div>
+        <div class="aligned-copy">
+          <div>
+            <h2 class="title">让公关传播变成轻量、连续、可周更的能力</h2>
+            <p class="subtitle">Digital Avatar · Mobile-first Distribution</p>
+          </div>
+          <div class="text-row"><b>Digital Avatar</b><div><h3>统一人格形象</h3><p>以 PPT 内既有人物形象为参考，保持专业、亲和、医疗科技感。</p></div></div>
+          <div class="text-row"><b>Weekly</b><div><h3>每周可更新</h3><p>公司动态、行业观察、会议节点和成果发布都可以快速转成视频表达。</p></div></div>
+          <div class="text-row"><b>Social</b><div><h3>全域短视频分发</h3><p>适配微信视频号、公众号、社群、媒体沟通素材和销售转发场景。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p7">
+    <div class="page-inner">
+      <div class="meta"><span>未来医讯 · Program Design</span><span>07 / 11</span></div>
+      <div class="grid-35-65 grow">
+        <div class="profile-combo">
+          <div>
+            <h2 class="title">《未来医讯》</h2>
+            <p class="subtitle" style="margin-top:4px">仕锐总数字人常态化播报</p>
+          </div>
+          <div class="avatar small">
+            <img src="images/avatar-pageblend.png" alt="仕锐总数字人形象">
+          </div>
+        </div>
+        <div style="align-self:stretch;display:grid;grid-template-rows:auto auto;align-content:center;gap:34px">
+          <div class="future-grid">
+            <div class="card"><h3>栏目定位</h3><p>对内：统一战略认知，同步公司动态。</p><p>对外：持续输出观点，夯实专家 IP。</p></div>
+            <div class="card"><h3>内容主线</h3><p>企业动态：战略合作、产品上线、临床进展、经营成果。</p><p>行业观点：政策解读、MCE 落地、支付模式、人机协同。</p></div>
+            <div class="card" style="background:linear-gradient(180deg,#f5fdff,#dff5ff);border-color:#96d8ff"><h3>分发渠道</h3><p>对内：全员大群。</p><p>对外：自有视频号、医师社群、行业媒体。</p></div>
+          </div>
+          <div>
+            <h3 style="text-align:center;margin:0 0 2%;font-size:clamp(20px,2vw,34px)">PR 体系联动价值</h3>
+            <div class="value-flow"><div class="value-box">IP 播客深度观点输入</div><div class="value-box">内部全员</div><div class="value-box">赋能行业节点活动</div><div class="value-box">外部行业</div><div class="value-box">内容资产沉淀</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p8">
+    <div class="page-inner">
+      <div class="meta"><span>Avatar · PR Application</span><span>08 / 11</span></div>
+      <h2 class="title">仕锐总数字人在 PR 侧的应用形式</h2>
+      <p class="subtitle" style="margin-top:6px">以统一形象承载常态化传播、观点输出与活动联动</p>
+      <div class="pr-app-grid grow">
+        <div class="pr-app-cards">
+          <div class="tech-card"><h3>常态化播报</h3><ul><li>《未来医讯》周更短视频</li><li>内部大群同步公司动态</li><li>视频号持续输出观点</li></ul></div>
+          <div class="tech-card"><h3>播客视觉延展</h3><ul><li>《医见未来·锐见》栏目辅助出镜</li><li>金句拆条封面</li><li>观点短视频素材</li></ul></div>
+          <div class="tech-card"><h3>行业活动联动</h3><ul><li>峰会预热视频</li><li>现场虚拟致辞</li><li>活动后观点解读</li></ul></div>
+          <div class="tech-card"><h3>媒体与内容资产复用</h3><ul><li>专访素材库</li><li>企业观点库</li><li>科普与案例拆解</li></ul></div>
+        </div>
+        <div class="avatar"><img src="images/avatar-pageblend.png" alt="仕锐总数字人形象"></div>
+      </div>
+      <div class="footer-flow"><span>统一形象</span><span class="arrow">→</span><span>一次内容生产</span><span class="arrow">→</span><span>多形态拆条</span><span class="arrow">→</span><span>内外分发</span><span class="arrow">→</span><span>资产沉淀</span></div>
+    </div>
+  </section>
+
+  <section class="page" id="p9">
+    <div class="page-inner">
+      <div class="meta"><span>03 · Breakthrough Points</span><span>09 / 11</span></div>
+      <div class="industry-map grow">
+        <div>
+          <div class="tag">行业节点系列活动</div>
+          <h2 class="title" style="margin-top:16px">集中释放观点，抢占<br>医疗 AI 赛道行业话语权</h2>
+          <p class="subtitle">把播客内容源、数字人短视频与大会现场传播合并为一套节点战役。</p>
+          <div class="burst-list" style="margin-top:7%">
+            <div class="burst-item"><b>01</b><div><h3>专业会议建立权威</h3><p>CSCO、WCC、CCHIO 承接肿瘤与临床 AI 场景。</p></div></div>
+            <div class="burst-item"><b>02</b><div><h3>技术大会扩圈破层</h3><p>极客公园、量子位、T-EDGE 打开科技与财经圈层。</p></div></div>
+            <div class="burst-item"><b>03</b><div><h3>成果发布形成峰值</h3><p>协和实验成果、Medex 发布、论文宣发串成连续传播链。</p></div></div>
+          </div>
+        </div>
+        <div class="event-web" aria-label="医疗AI行业节点标准配图">
+          <div class="ring"></div>
+          <div class="core">医疗 AI<br>话语权</div>
+          <div class="event-node n-csco"><h3>CSCO</h3><p>临床肿瘤学术年会<br>9.17-9.19 · 济南</p></div>
+          <div class="event-node n-wcc"><h3>WCC</h3><p>世界癌症大会<br>9.24-9.26 · 香港</p></div>
+          <div class="event-node n-cchio"><h3>CCHIO</h3><p>中国整合肿瘤学大会<br>11.12-11.15 · 长沙</p></div>
+          <div class="event-node n-tech"><h3>TECH</h3><p>极客公园 / 量子位 / T-EDGE<br>12 月 · 北京</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p10">
+    <div class="page-inner">
+      <div class="meta"><span>Monthly PR Rhythm</span><span>10 / 11</span></div>
+      <h2 class="title" style="text-align:center">月度 PR 内容节奏</h2>
+      <p class="subtitle" style="text-align:center;margin-top:4px">1 个重磅主阵地 + 2-3 个配套轻量曝光 + 业务素材复用</p>
+      <div class="rhythm grow">
+        <div style="display:grid;gap:6%">
+          <div class="rhythm-card"><h3>院长/医院端</h3><ul><li>临床价值表达</li><li>医院合作案例</li><li>诊疗效率提升</li></ul></div>
+          <div class="rhythm-card"><h3 style="color:var(--teal)">投资人端</h3><ul><li>产业趋势判断</li><li>行业专题报道</li><li>观点金句拆条</li><li>案例沉淀逻辑</li></ul></div>
+        </div>
+        <div class="cycle">
+          <div class="cycle-ring"></div>
+          <div class="bubble b1"><span><i data-lucide="building-2"></i>院长/<br>医院端</span></div>
+          <div class="bubble b2"><span><i data-lucide="stethoscope"></i>临床<br>主委端</span></div>
+          <div class="bubble b3"><span><i data-lucide="trending-up"></i>投资人端</span></div>
+          <div class="bubble b4"><span><i data-lucide="newspaper"></i>产业权威<br>媒体端</span></div>
+          <div class="center"><span><b>1</b>每月主阵地</span></div>
+        </div>
+        <div style="display:grid;gap:6%">
+          <div class="rhythm-card"><h3 style="color:var(--teal)">临床主委端</h3><ul><li>专业共识输出</li><li>病例标准讨论</li><li>MCE 落地经验</li></ul></div>
+          <div class="rhythm-card"><h3>轻量曝光矩阵</h3><ul><li>数字人短播报</li><li>观点长图文</li><li>金句短视频</li><li>媒体专访素材</li></ul></div>
+        </div>
+      </div>
+      <div class="footer-flow"><span>主内容生产</span><span class="arrow">→</span><span>分圈层拆解</span><span class="arrow">→</span><span>多形态分发</span><span class="arrow">→</span><span>业务素材库沉淀</span></div>
+    </div>
+  </section>
+
+  <section class="page" id="p11">
+    <div class="page-inner">
+      <div class="meta"><span>H2 PR Calendar</span><span>11 / 11</span></div>
+      <h2 class="title">月度重点 PR 事项及排期</h2>
+      <div class="calendar grow" style="margin-top:2.2%">
+        <div class="month"><div class="m">07</div><div class="label">Launch</div><div class="event"><strong>《医见未来·锐见》第一期</strong><span>栏目拍摄与内容发布</span></div><div class="event"><strong>数字人制作完成</strong><span>《未来医讯》开始周更</span></div><div class="event"><strong>协和实验过程记录</strong><span>素材采集与储备</span></div></div>
+        <div class="month"><div class="m">08</div><div class="label">Episode 02</div><div class="event"><strong>第二期播客</strong><span>商保公司负责人、医保专业人士</span></div></div>
+        <div class="month hot"><div class="m">09</div><div class="label">Industry</div><div class="event"><strong>CSCO 学术年会</strong><span>9.17-9.19 · 济南</span></div><div class="event"><strong>世界癌症大会 WCC</strong><span>9.24-9.26 · 香港</span></div><div class="event"><strong>第三期播客</strong><span>结合参会传播内容</span></div></div>
+        <div class="month hot"><div class="m">10</div><div class="label">Release</div><div class="event"><strong>协和实验成果及 Medex 发布</strong><span>下半年核心传播节点</span></div><div class="event"><strong>第四期播客</strong><span>围绕成果和 Medex 展开</span></div></div>
+        <div class="month"><div class="m">11</div><div class="label">CCHIO</div><div class="event"><strong>中国整合肿瘤学大会</strong><span>11.12-11.15 · 长沙</span></div><div class="event"><strong>第五期播客</strong><span>结合重大事项或会议节点</span></div></div>
+        <div class="month hot"><div class="m">12</div><div class="label">Tech + Paper</div><div class="event"><strong>极客公园 / 量子位 / T-EDGE</strong><span>科技、AI、财经圈大会</span></div><div class="event"><strong>协和实验论文宣发</strong><span>实验记录-成果发布-论文宣发</span></div><div class="event"><strong>第六期播客</strong><span>年末总结与行业观点</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  const pages = document.querySelectorAll('.page');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('is-visible');
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  pages.forEach((page) => observer.observe(page));
+  if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
